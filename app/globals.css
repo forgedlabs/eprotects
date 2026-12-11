@@ -14,7 +14,7 @@
   --card-primary: #c0a54e;
   --card-secondary: #f3e8ce;
   --card-foreground: #14304d;
-  --card-foreground-muted: #4a6178;
+  --card-foreground-muted: #14304d;
   --font-sans: var(--font-inria-sans), system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", monospace;
 }
@@ -30,8 +30,8 @@
   --accent: #c0a54e;
   --card-primary: #c0a54e;
   --card-secondary: #2f4258;
-  --card-foreground: #fafafa;
-  --card-foreground-muted: #c9d3dc;
+  --card-foreground: #14304d;
+  --card-foreground-muted: #14304d;
 }
 
 @theme inline {

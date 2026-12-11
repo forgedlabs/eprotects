@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Pin the project root; a stray lockfile in a parent folder otherwise gets picked up.
+  turbopack: {
+    root: __dirname,
+  },
   images: {
     remotePatterns: [
       {

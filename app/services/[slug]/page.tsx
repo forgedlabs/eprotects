@@ -13,27 +13,33 @@ export function generateStaticParams(): { slug: string }[] {
   return services.map((service) => ({ slug: service.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const service = getServiceBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
   if (!service) return {};
 
-  return createMetadata({
-    title: service.seoTitle,
-    description: service.metaDescription,
-    path: `/services/${service.slug}`,
-  });
+  // seoTitle already includes the brand, so bypass the root "%s | eProtects" template.
+  return {
+    ...createMetadata({
+      title: service.seoTitle,
+      description: service.metaDescription,
+      path: `/services/${service.slug}`,
+    }),
+    title: { absolute: service.seoTitle },
+  };
 }
 
-export default function ServicePage({
+export default async function ServicePage({
   params,
 }: {
-  params: { slug: string };
-}): ReactNode {
-  const service = getServiceBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<ReactNode> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
   if (!service) notFound();
 
   const related = service.relatedSlugs
