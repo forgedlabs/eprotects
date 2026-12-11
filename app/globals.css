@@ -35,6 +35,8 @@
 }
 
 @theme inline {
+  /* Fixed brand navy — same in both themes (unlike foreground/background) */
+  --color-navy: #14304d;
   --color-frame: var(--frame);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

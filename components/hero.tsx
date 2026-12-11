@@ -1,6 +1,7 @@
 "use client";
 
 import { heroConfig } from "@/lib/config";
+import { useReducedMotion } from "@/lib/motion";
 import { ArrowDownRight } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, type ReactNode, type MouseEvent } from "react";
@@ -16,6 +17,7 @@ const PARALLAX_INTENSITY = 20;
 
 export function Hero(): ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -27,7 +29,7 @@ export function Hero(): ReactNode {
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (!sectionRef.current) return;
 
-    if (window.innerWidth < 850) return;
+    if (prefersReducedMotion || window.innerWidth < 850) return;
 
     const rect = sectionRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -56,7 +58,7 @@ export function Hero(): ReactNode {
       <motion.div
         className="absolute inset-0 min-[850px]:inset-2.5 bg-cover bg-center bg-no-repeat -z-10 rounded-br-4xl rounded-bl-4xl min-[850px]:scale-105"
         style={{
-          backgroundImage: "url(/hero-lobby.jpg)",
+          backgroundImage: "url(/hero-lobby.webp)",
           x,
           y,
         }}

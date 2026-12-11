@@ -29,12 +29,13 @@ function formatDate(iso: string): string {
  */
 function BlogCardMedia({ post }: { post: BlogPost }): ReactNode {
   const [imageFailed, setImageFailed] = useState(false);
-  const tone = post.slug.length % 2 === 0 ? "bg-card-primary" : "bg-card-secondary";
+  // Alternate gold/navy panels; icon uses the opposite brand colour so it stays visible.
+  const tone = post.slug.length % 2 === 0 ? "bg-accent text-navy" : "bg-navy text-accent";
 
   if (imageFailed) {
     return (
       <div className={`flex h-full w-full items-center justify-center ${tone}`}>
-        <Newspaper className="h-10 w-10" style={{ color: "#c0a54e" }} strokeWidth={1.5} aria-hidden="true" />
+        <Newspaper className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
       </div>
     );
   }
