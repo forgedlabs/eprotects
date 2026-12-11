@@ -77,15 +77,6 @@ export const howItWorksConfig = {
   ],
 };
 
-export const quoteCtaConfig = {
-  title: "Every engagement is quoted to the site.",
-  description: "Tell us what you need and we'll build a plan.",
-  cta: {
-    text: "Request a Quote",
-    href: "#quote",
-  },
-};
-
 export const faqConfig = {
   title: "Everything you need to know",
   description: "Can't find the answer you're looking for? Reach out!",
@@ -127,14 +118,16 @@ export const faqConfig = {
   ],
 };
 
+// Primary navigation — used by the header and the footer menu.
+export const navLinks = [
+  { label: "Services", href: "/#services" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Insights", href: "/#blog" },
+  { label: "FAQ", href: "/#faq" },
+];
+
 export const footerConfig = {
-  menu: [
-    { label: "Services", href: "/#services" },
-    { label: "How It Works", href: "/#how-it-works" },
-    { label: "Insights", href: "/#blog" },
-    { label: "FAQ", href: "/#faq" },
-    { label: "Request a Quote", href: "#quote" },
-  ],
+  menu: [...navLinks, { label: "Request a Quote", href: "#quote" }],
   serviceCategories: [
     {
       title: "Facility & Site Security",
@@ -190,20 +183,4 @@ export const quoteFormConfig = {
 
 export const features = {
   smoothScroll: true,
-  parallaxHero: true,
-  blurInHeadline: true,
-};
-
-/**
- * ============================================================================
- * THEME CONFIGURATION
- * ============================================================================
- *
- * Colors are defined in globals.css using CSS custom properties.
- * This config controls which theme features are enabled.
- */
-
-export const themeConfig = {
-  defaultTheme: "system" as "light" | "dark" | "system",
-  enableSystemTheme: true,
 };

@@ -1,18 +1,11 @@
 "use client";
 
-import { siteConfig } from "@/lib/config";
+import { navLinks, siteConfig } from "@/lib/config";
 import { ArrowDownRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-
-const navLinks = [
-  { label: "Services", href: "/#services" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Insights", href: "/#blog" },
-  { label: "FAQ", href: "/#faq" },
-];
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
