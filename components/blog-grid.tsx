@@ -48,6 +48,10 @@ function BlogCardMedia({ post }: { post: BlogPost }): ReactNode {
       className="h-full w-full object-cover"
       loading="lazy"
       onError={() => setImageFailed(true)}
+      // Catch images that failed before hydration attached onError.
+      ref={(img) => {
+        if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+      }}
     />
   );
 }

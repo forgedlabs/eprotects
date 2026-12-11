@@ -281,7 +281,9 @@ export function Footer(): ReactNode {
                 </h3>
                 <div className="flex flex-col space-y-3">
                   <LargeLink href={`mailto:${siteConfig.contact.email}`}>
-                    {siteConfig.contact.email}
+                    {/* Allow a line break after "@" instead of mid-word on narrow screens */}
+                    {siteConfig.contact.email.split("@")[0]}@<wbr />
+                    {siteConfig.contact.email.split("@")[1]}
                   </LargeLink>
                   <LargeLink href={siteConfig.contact.phoneHref}>
                     {siteConfig.contact.phone}

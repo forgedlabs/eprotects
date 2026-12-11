@@ -64,6 +64,10 @@ function ServiceCardMedia({ service }: { service: Service }): ReactNode {
         className="h-full w-full object-cover"
         loading="lazy"
         onError={() => setImageFailed(true)}
+        // Catch images that failed before hydration attached onError.
+        ref={(img) => {
+          if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+        }}
       />
       <div
         className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-navy text-accent"

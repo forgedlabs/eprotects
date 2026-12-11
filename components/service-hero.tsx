@@ -45,6 +45,10 @@ export function ServiceHero({ service }: { service: Service }): ReactNode {
             alt=""
             className="h-full w-full object-cover"
             onError={() => setImageFailed(true)}
+            // Catch images that failed before hydration attached onError.
+            ref={(img) => {
+              if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+            }}
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

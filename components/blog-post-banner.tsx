@@ -21,6 +21,10 @@ export function BlogPostBanner({ post }: { post: BlogPost }): ReactNode {
             alt=""
             className="h-full w-full object-cover"
             onError={() => setImageFailed(true)}
+            // Catch images that failed before hydration attached onError.
+            ref={(img) => {
+              if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+            }}
           />
         )}
       </div>
