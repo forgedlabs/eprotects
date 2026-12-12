@@ -1,8 +1,9 @@
 import { Footer } from "@/components/footer";
 import { BlogPostBanner } from "@/components/blog-post-banner";
-import { getBlogPostBySlug, blogPosts } from "@/lib/blog";
+import { getBlogPostBySlug, blogPosts, type BlogInline } from "@/lib/blog";
+import { siteConfig } from "@/lib/config";
 import { createMetadata } from "@/lib/metadata";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return createMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
   });
@@ -34,6 +35,19 @@ function formatDate(iso: string): string {
     month: "long",
     year: "numeric",
   });
+}
+
+function renderInline(part: BlogInline, i: number): ReactNode {
+  if (typeof part === "string") return part;
+  return (
+    <Link
+      key={i}
+      href={part.href}
+      className="font-medium text-foreground underline underline-offset-4 decoration-accent hover:decoration-foreground"
+    >
+      {part.text}
+    </Link>
+  );
 }
 
 export default async function BlogPostPage({
@@ -52,7 +66,7 @@ export default async function BlogPostPage({
       <article className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
         <Link
           href="/#blog"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="mb-8 flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Insights
@@ -65,16 +79,34 @@ export default async function BlogPostPage({
           {post.title}
         </h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          {formatDate(post.date)} · {post.readTime}
+          {post.date ? `${formatDate(post.date)} · ` : ""}
+          {post.readTime}
         </p>
 
         <div className="mt-10">
-          {post.body.map((paragraph, i) => (
-            <p key={i} className="mb-4 text-base leading-relaxed text-muted-foreground last:mb-0">
-              {paragraph}
-            </p>
-          ))}
+          {post.body.map((block, i) =>
+            typeof block === "object" && "heading" in block ? (
+              <h2
+                key={i}
+                className="mt-12 mb-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                {block.heading}
+              </h2>
+            ) : (
+              <p key={i} className="mb-4 text-base leading-relaxed text-muted-foreground last:mb-0">
+                {typeof block === "string" ? block : block.map(renderInline)}
+              </p>
+            )
+          )}
         </div>
+
+        <a
+          href={siteConfig.nav.cta.href}
+          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+        >
+          {siteConfig.nav.cta.text}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
       </article>
 
       <Footer />
