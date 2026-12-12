@@ -305,16 +305,26 @@ export function Footer(): ReactNode {
         <div className="max-w-5xl mx-auto flex flex-col items-center justify-between gap-4 sm:flex-row">
           <span className="text-sm text-white/60">{footerConfig.copyright}</span>
 
-          <div className="flex items-center gap-6">
-            {footerConfig.legal.map((link) => (
-              <span
-                key={link.label}
-                className="text-sm text-white/40 cursor-not-allowed"
-                title="Coming soon"
-              >
-                {link.label} <span className="text-xs">(Coming soon)</span>
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {footerConfig.legal.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-sm text-white/60 transition-colors hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <span
+                  key={link.label}
+                  className="text-sm text-white/40 cursor-not-allowed"
+                  title="Coming soon"
+                >
+                  {link.label} <span className="text-xs">(Coming soon)</span>
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>
