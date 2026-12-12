@@ -148,10 +148,12 @@ export const footerConfig = {
       ],
     },
   ],
+  // Pages for these hrefs come from lib/legal.ts (app/legal/[slug]); no href = not published yet.
   legal: [
-    { label: "Privacy Policy", comingSoon: true },
-    { label: "Terms", comingSoon: true },
-  ],
+    { label: "Privacy Policy" },
+    { label: "Terms & Conditions", href: "/legal/terms" },
+    { label: "Complaints Procedure", href: "/legal/complaints" },
+  ] as { label: string; href?: string }[],
   copyright: "© 2026 eProtects. All rights reserved.",
 };
 
