@@ -5,32 +5,7 @@ import { getServiceBySlug } from "@/lib/services";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { type FormEvent, type ReactNode } from "react";
-
-function buildMailtoHref(formData: FormData): string {
-  const get = (key: string) => (formData.get(key) as string)?.trim() || "—";
-
-  const subject = `Quote request from ${get("name")}${
-    get("company") !== "—" ? ` (${get("company")})` : ""
-  }`;
-
-  const body = [
-    `Name: ${get("name")}`,
-    `Company: ${get("company")}`,
-    `Email: ${get("email")}`,
-    `Phone: ${get("phone")}`,
-    `Location: ${get("location")}`,
-    `Service required: ${get("service")}`,
-    `Required start date: ${get("startDate")}`,
-    "",
-    "Message:",
-    get("message"),
-  ].join("\n");
-
-  return `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-    subject
-  )}&body=${encodeURIComponent(body)}`;
-}
+import { useState, type FormEvent, type ReactNode } from "react";
 
 function LargeLink({
   href,
@@ -76,10 +51,29 @@ function FooterColumn({
 }
 
 export function Footer(): ReactNode {
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    window.location.href = buildMailtoHref(formData);
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error ?? "Your request could not be sent.");
+      }
+      form.reset();
+      setStatus("sent");
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Your request could not be sent.");
+      setStatus("error");
+    }
   };
 
   return (
@@ -113,6 +107,12 @@ export function Footer(): ReactNode {
                 onSubmit={handleSubmit}
                 className="w-full max-w-2xl bg-background rounded-2xl p-6 sm:p-8 shadow-lg"
               >
+                {/* Honeypot for bots — hidden from people and assistive tech */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="quote-website">Website</label>
+                  <input id="quote-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="quote-name" className="block text-sm font-medium text-foreground mb-1.5">
@@ -223,14 +223,24 @@ export function Footer(): ReactNode {
 
                 <button
                   type="submit"
-                  className="mt-6 w-full flex items-center justify-center gap-2 px-5 py-3 bg-foreground hover:bg-foreground/90 text-background rounded-lg text-sm font-medium transition-colors"
+                  disabled={status === "sending"}
+                  className="mt-6 w-full flex items-center justify-center gap-2 px-5 py-3 bg-foreground hover:bg-foreground/90 text-background rounded-lg text-sm font-medium transition-colors disabled:opacity-60"
                 >
-                  {quoteFormConfig.submitLabel}
+                  {status === "sending" ? "Sending…" : quoteFormConfig.submitLabel}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
-                <p className="mt-3 text-xs text-muted-foreground text-center">
-                  Opens your email app with this request pre-filled, addressed to {siteConfig.contact.email}.
+                <p role="status" className="mt-3 text-sm text-center text-foreground">
+                  {status === "sent" && "Thank you. Your request has been sent and we'll be in touch."}
+                  {status === "error" && (
+                    <>
+                      {errorMessage} Please try again, or email us at{" "}
+                      <a href={`mailto:${siteConfig.contact.email}`} className="underline underline-offset-4">
+                        {siteConfig.contact.email}
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               </form>
             </div>

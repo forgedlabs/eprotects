@@ -63,7 +63,7 @@ the matching slug name, no code changes needed. Source brand assets are in `docs
 ## Before launch
 
 - [ ] Real domain — `siteConfig.url` in `lib/config.ts` (currently a placeholder)
-- [ ] Quote form backend — currently a `mailto:` fallback (`components/footer.tsx`)
+- [ ] Quote form email — `app/api/quote/route.ts` sends via Resend to `info@eprotects.com` from `quotes@eprotects.com`. Needs eprotects.com verified in Resend and `RESEND_API_KEY` set in Vercel (and in `.env.local` to test locally)
 - [ ] Privacy Policy and Terms pages — currently "coming soon"
 - [ ] Blog — all posts are placeholders; replace or hide
 - [ ] FAQ facts to confirm: service area, deployment timeline, licensing/insurance
