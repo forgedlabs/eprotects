@@ -2,29 +2,17 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { CalendarCheck, Users, Rocket } from "lucide-react";
+import { ClipboardList, FileCheck2, ShieldCheck } from "lucide-react";
+import { howItWorksConfig } from "@/lib/config";
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 
-const steps = [
-  {
-    icon: CalendarCheck,
-    title: "Schedule kickoff",
-    description:
-      "Align on scope, structure, and timeline. Whether it's a quick setup or a full migration, we'll take it from there.",
-  },
-  {
-    icon: Users,
-    title: "Real-time collaboration",
-    description:
-      "Work alongside our team with full visibility. Every step follows best practices and thorough QA to ensure quality.",
-  },
-  {
-    icon: Rocket,
-    title: "Launch and scale",
-    description:
-      "Go live with confidence. Our AI continuously learns and improves, helping your team scale effortlessly.",
-  },
-];
+const icons: LucideIcon[] = [ClipboardList, FileCheck2, ShieldCheck];
+
+const steps = howItWorksConfig.steps.map((step, index) => ({
+  ...step,
+  icon: icons[index]!,
+}));
 
 function StepItem({
   step,
@@ -65,26 +53,25 @@ export function HowItWorks(): ReactNode {
 
   return (
     <section
+      id="how-it-works"
       ref={containerRef}
-      className="relative w-full bg-background"
+      className="relative w-full bg-background scroll-mt-24"
     >
       <div className="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-48 lg:h-fit lg:self-start">
           <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            How it works
+            {howItWorksConfig.title}
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/60">
-            Your platform, configured by experts and launched on an{" "}
-            <span className="font-medium text-foreground">Enterprise plan</span>
-            , ready to grow with you.
+            {howItWorksConfig.description}
           </p>
           <motion.a
-            href="#"
+            href={howItWorksConfig.cta.href}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="mt-8 inline-flex items-center rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
           >
-            Schedule kickoff
+            {howItWorksConfig.cta.text}
           </motion.a>
         </div>
 
