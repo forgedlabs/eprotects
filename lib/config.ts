@@ -172,7 +172,7 @@ export const quoteFormConfig = {
   ],
   submitLabel: "Send Request",
   // Sender for quote emails (Resend). Requests go to siteConfig.contact.email.
-  fromEmail: "eProtects Quotes <quotes@eprotects.com>",
+  fromEmail: "eProtects Quotes <quotes@mail.eprotects.com>",
 };
 
 /**
