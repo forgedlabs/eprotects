@@ -63,6 +63,7 @@ function BlogCard({ post, delay }: { post: BlogPost; delay: number }): ReactNode
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={getCardTransition(delay)}
+      className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
     >
       <Link
         href={`/blog/${post.slug}`}
@@ -83,7 +84,8 @@ function BlogCard({ post, delay }: { post: BlogPost; delay: number }): ReactNode
           </p>
           <div className="mt-4 flex items-center justify-between">
             <span className="text-xs text-muted-foreground">
-              {formatDate(post.date)} · {post.readTime}
+              {post.date ? `${formatDate(post.date)} · ` : ""}
+              {post.readTime}
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-foreground transition-transform duration-300 group-hover:translate-x-1" />
           </div>
@@ -110,7 +112,8 @@ export function BlogGrid(): ReactNode {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Flex rather than grid so a short last row (or a single post) stays centred */}
+        <div className="flex flex-wrap justify-center gap-5">
           {blogPosts.map((post, index) => (
             <BlogCard key={post.slug} post={post} delay={index * 0.08} />
           ))}

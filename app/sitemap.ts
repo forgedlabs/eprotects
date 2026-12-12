@@ -21,7 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...blogPosts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
+      // Only set when a publication date is confirmed.
+      ...(post.date ? { lastModified: new Date(post.date) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
