@@ -171,6 +171,8 @@ export const quoteFormConfig = {
     "Temporary security solutions",
   ],
   submitLabel: "Send Request",
+  // Sender for quote emails (Resend). Requests go to siteConfig.contact.email.
+  fromEmail: "eProtects Quotes <quotes@mail.eprotects.com>",
 };
 
 /**
