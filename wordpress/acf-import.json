@@ -1,0 +1,549 @@
+[
+  {
+    "key": "post_type_ep_service",
+    "title": "Services",
+    "active": true,
+    "post_type": "service",
+    "advanced_configuration": true,
+    "labels": {
+      "name": "Services",
+      "singular_name": "Service",
+      "menu_name": "Services",
+      "all_items": "All Services",
+      "add_new_item": "Add New Service",
+      "edit_item": "Edit Service",
+      "new_item": "New Service",
+      "view_item": "View Service",
+      "search_items": "Search Services",
+      "not_found": "No services found"
+    },
+    "description": "",
+    "public": true,
+    "hierarchical": false,
+    "exclude_from_search": true,
+    "publicly_queryable": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_admin_bar": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": true,
+    "rest_base": "services",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Posts_Controller",
+    "menu_position": "",
+    "supports": [
+      "title",
+      "editor",
+      "thumbnail"
+    ],
+    "taxonomies": [],
+    "has_archive": false,
+    "can_export": true,
+    "delete_with_user": false
+  },
+  {
+    "key": "post_type_ep_faq",
+    "title": "FAQs",
+    "active": true,
+    "post_type": "faq",
+    "advanced_configuration": true,
+    "labels": {
+      "name": "FAQs",
+      "singular_name": "FAQ",
+      "menu_name": "FAQs",
+      "all_items": "All FAQs",
+      "add_new_item": "Add New FAQ",
+      "edit_item": "Edit FAQ",
+      "new_item": "New FAQ",
+      "view_item": "View FAQ",
+      "search_items": "Search FAQs",
+      "not_found": "No faqs found"
+    },
+    "description": "",
+    "public": true,
+    "hierarchical": false,
+    "exclude_from_search": true,
+    "publicly_queryable": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_admin_bar": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": true,
+    "rest_base": "faqs",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Posts_Controller",
+    "menu_position": "",
+    "supports": [
+      "title",
+      "editor",
+      "page-attributes"
+    ],
+    "taxonomies": [],
+    "has_archive": false,
+    "can_export": true,
+    "delete_with_user": false
+  },
+  {
+    "key": "post_type_ep_settings",
+    "title": "Site settings",
+    "active": true,
+    "post_type": "site_settings",
+    "advanced_configuration": true,
+    "labels": {
+      "name": "Site settings",
+      "singular_name": "Site settings",
+      "menu_name": "Site settings",
+      "all_items": "All Site settings",
+      "add_new_item": "Add New Site settings",
+      "edit_item": "Edit Site settings",
+      "new_item": "New Site settings",
+      "view_item": "View Site settings",
+      "search_items": "Search Site settings",
+      "not_found": "No site settings found"
+    },
+    "description": "",
+    "public": false,
+    "hierarchical": false,
+    "exclude_from_search": true,
+    "publicly_queryable": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_admin_bar": false,
+    "show_in_nav_menus": false,
+    "show_in_rest": true,
+    "rest_base": "site-settings",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Posts_Controller",
+    "menu_position": "",
+    "supports": [
+      "title"
+    ],
+    "taxonomies": [],
+    "has_archive": false,
+    "can_export": true,
+    "delete_with_user": false
+  },
+  {
+    "key": "group_ep_post",
+    "title": "Blog post details",
+    "fields": [
+      {
+        "key": "field_ep_post_seo_title",
+        "label": "SEO title",
+        "name": "seo_title",
+        "type": "text",
+        "instructions": "Optional. Browser-tab / Google title when it should differ from the article title.",
+        "required": 0
+      },
+      {
+        "key": "field_ep_post_read_time",
+        "label": "Read time",
+        "name": "read_time",
+        "type": "text",
+        "instructions": "",
+        "required": 0,
+        "placeholder": "5 min read"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "post"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_ep_service",
+    "title": "Service details",
+    "fields": [
+      {
+        "key": "field_ep_service_note",
+        "label": "Important",
+        "name": "",
+        "type": "message",
+        "message": "Do not change this service's slug (the URL part, e.g. mobile-patrols). The website address and links depend on it. The main text goes in the editor: use Heading blocks for section titles and Paragraph blocks for the text. The photo is the Featured image.",
+        "new_lines": "wpautop",
+        "esc_html": 0
+      },
+      {
+        "key": "field_ep_service_nav_label",
+        "label": "Menu label",
+        "name": "nav_label",
+        "type": "text",
+        "instructions": "",
+        "required": 1
+      },
+      {
+        "key": "field_ep_service_teaser",
+        "label": "Card teaser",
+        "name": "teaser",
+        "type": "textarea",
+        "instructions": "Short text on the homepage service card.",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_service_hero_title",
+        "label": "Hero title",
+        "name": "hero_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_service_hero_lead",
+        "label": "Hero intro",
+        "name": "hero_lead",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 5,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_service_cta_heading",
+        "label": "Closing call-to-action heading",
+        "name": "cta_heading",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_service_cta_body",
+        "label": "Closing call-to-action text",
+        "name": "cta_body",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_service_seo_title",
+        "label": "SEO title",
+        "name": "seo_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_service_meta_description",
+        "label": "Meta description",
+        "name": "meta_description",
+        "type": "textarea",
+        "instructions": "Google description, about 150 characters.",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_service_icon",
+        "label": "Icon",
+        "name": "icon",
+        "type": "select",
+        "instructions": "",
+        "required": 0,
+        "choices": {
+          "ShieldCheck": "Shield with check (guarding)",
+          "Boxes": "Boxes (object security)",
+          "PartyPopper": "Party popper (events)",
+          "Car": "Car (mobile patrols)",
+          "HardHat": "Hard hat (construction)",
+          "ConciergeBell": "Concierge bell (reception)",
+          "Building2": "Building (corporate)",
+          "Siren": "Siren (temporary)"
+        },
+        "default_value": "ShieldCheck",
+        "return_format": "value",
+        "allow_null": 0,
+        "multiple": 0,
+        "ui": 0
+      },
+      {
+        "key": "field_ep_service_related_services",
+        "label": "Related services",
+        "name": "related_services",
+        "type": "relationship",
+        "instructions": "",
+        "required": 0,
+        "post_type": [
+          "service"
+        ],
+        "filters": [
+          "search"
+        ],
+        "return_format": "id",
+        "min": "",
+        "max": 3
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "service"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_ep_settings",
+    "title": "Site settings",
+    "fields": [
+      {
+        "key": "field_ep_settings_tab_contact",
+        "label": "Contact",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ep_settings_phone",
+        "label": "Phone",
+        "name": "phone",
+        "type": "text",
+        "instructions": "",
+        "required": 0,
+        "placeholder": "+31 6 16762019"
+      },
+      {
+        "key": "field_ep_settings_email",
+        "label": "Email",
+        "name": "email",
+        "type": "email",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_address",
+        "label": "Address",
+        "name": "address",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_hours",
+        "label": "Office hours",
+        "name": "hours",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_tab_hero",
+        "label": "Homepage hero",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ep_settings_hero_line1",
+        "label": "Headline line 1",
+        "name": "hero_line1",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_hero_line2_prefix",
+        "label": "Headline line 2",
+        "name": "hero_line2_prefix",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_hero_accent",
+        "label": "Headline accent words",
+        "name": "hero_accent",
+        "type": "text",
+        "instructions": "Shown highlighted after line 2.",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_hero_subheadline",
+        "label": "Subheadline",
+        "name": "hero_subheadline",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_tab_how",
+        "label": "How it works",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ep_settings_how_title",
+        "label": "Title",
+        "name": "how_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_how_description",
+        "label": "Intro",
+        "name": "how_description",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_step1_title",
+        "label": "Step 1 title",
+        "name": "step1_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_step1_text",
+        "label": "Step 1 text",
+        "name": "step1_text",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_step2_title",
+        "label": "Step 2 title",
+        "name": "step2_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_step2_text",
+        "label": "Step 2 text",
+        "name": "step2_text",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_step3_title",
+        "label": "Step 3 title",
+        "name": "step3_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_step3_text",
+        "label": "Step 3 text",
+        "name": "step3_text",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_tab_sections",
+        "label": "Section texts",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ep_settings_faq_title",
+        "label": "FAQ heading",
+        "name": "faq_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_faq_description",
+        "label": "FAQ intro",
+        "name": "faq_description",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_quote_title",
+        "label": "Quote form heading",
+        "name": "quote_title",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      },
+      {
+        "key": "field_ep_settings_quote_description",
+        "label": "Quote form intro",
+        "name": "quote_description",
+        "type": "textarea",
+        "instructions": "",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_ep_settings_copyright",
+        "label": "Footer copyright line",
+        "name": "copyright",
+        "type": "text",
+        "instructions": "",
+        "required": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "site_settings"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1
+  }
+]

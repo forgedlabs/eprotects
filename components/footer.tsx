@@ -1,13 +1,13 @@
 "use client";
 
 import { footerConfig, quoteFormConfig, siteConfig } from "@/lib/config";
-import { getServiceBySlug } from "@/lib/services";
+import type { FooterContent } from "@/lib/cms";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, type ReactNode } from "react";
 
-function buildMailtoHref(formData: FormData): string {
+function buildMailtoHref(formData: FormData, email: string): string {
   const get = (key: string) => (formData.get(key) as string)?.trim() || "—";
 
   const subject = `Quote request from ${get("name")}${
@@ -27,7 +27,7 @@ function buildMailtoHref(formData: FormData): string {
     get("message"),
   ].join("\n");
 
-  return `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
+  return `mailto:${email}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(body)}`;
 }
@@ -75,11 +75,11 @@ function FooterColumn({
   );
 }
 
-export function Footer(): ReactNode {
+export function Footer({ content }: { content: FooterContent }): ReactNode {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    window.location.href = buildMailtoHref(formData);
+    window.location.href = buildMailtoHref(formData, content.contact.email);
   };
 
   return (
@@ -102,10 +102,10 @@ export function Footer(): ReactNode {
             <div className="relative z-10 flex flex-col items-center px-6 py-16 max-[850px]:px-4 max-[850px]:py-10">
               <div className="text-center max-w-2xl mb-10">
                 <h2 className="text-5xl max-[850px]:text-3xl text-black font-medium tracking-tight mb-4">
-                  {quoteFormConfig.title}
+                  {content.quote.title}
                 </h2>
                 <p className="text-black/70 text-base max-[850px]:text-sm">
-                  {quoteFormConfig.description}
+                  {content.quote.description}
                 </p>
               </div>
 
@@ -230,7 +230,7 @@ export function Footer(): ReactNode {
                 </button>
 
                 <p className="mt-3 text-xs text-muted-foreground text-center">
-                  Opens your email app with this request pre-filled, addressed to {siteConfig.contact.email}.
+                  Opens your email app with this request pre-filled, addressed to {content.contact.email}.
                 </p>
               </form>
             </div>
@@ -262,12 +262,12 @@ export function Footer(): ReactNode {
               {footerConfig.serviceCategories.map((category) => (
                 <FooterColumn key={category.title} title={category.title}>
                   {category.slugs.map((slug) => {
-                    const service = getServiceBySlug(slug);
-                    if (!service) return null;
+                    const label = content.serviceLabels[slug];
+                    if (!label) return null;
                     return (
                       <li key={slug}>
                         <LargeLink href={`/services/${slug}`} internal>
-                          {service.navLabel}
+                          {label}
                         </LargeLink>
                       </li>
                     );
@@ -280,18 +280,18 @@ export function Footer(): ReactNode {
                   Connect
                 </h3>
                 <div className="flex flex-col space-y-3">
-                  <LargeLink href={`mailto:${siteConfig.contact.email}`}>
+                  <LargeLink href={`mailto:${content.contact.email}`}>
                     {/* Allow a line break after "@" instead of mid-word on narrow screens */}
-                    {siteConfig.contact.email.split("@")[0]}@<wbr />
-                    {siteConfig.contact.email.split("@")[1]}
+                    {content.contact.email.split("@")[0]}@<wbr />
+                    {content.contact.email.split("@")[1]}
                   </LargeLink>
-                  <LargeLink href={siteConfig.contact.phoneHref}>
-                    {siteConfig.contact.phone}
+                  <LargeLink href={content.contact.phoneHref}>
+                    {content.contact.phone}
                   </LargeLink>
                   <p className="text-sm text-neutral-900/60 pt-1 leading-relaxed">
-                    {siteConfig.contact.address}
+                    {content.contact.address}
                     <br />
-                    {siteConfig.contact.hours}
+                    {content.contact.hours}
                   </p>
                 </div>
               </div>
@@ -303,10 +303,10 @@ export function Footer(): ReactNode {
       {/* Row 2 — navy bar, logo mark + copyright + legal (mirrors the reference's dark second row) */}
       <div className="bg-navy rounded-b-[3rem] px-6 py-8">
         <div className="max-w-5xl mx-auto flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <span className="text-sm text-white/60">{footerConfig.copyright}</span>
+          <span className="text-sm text-white/60">{content.copyright}</span>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {footerConfig.legal.map((link) =>
+            {content.legal.map((link) =>
               link.href ? (
                 <Link
                   key={link.label}

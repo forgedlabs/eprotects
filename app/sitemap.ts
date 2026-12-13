@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
-import { services } from "@/lib/services";
-import { blogPosts } from "@/lib/blog";
-import { legalDocuments } from "@/lib/legal";
+import { getBlogPosts, getLegalDocuments, getServices } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
+  const [services, blogPosts, legalDocuments] = await Promise.all([
+    getServices(),
+    getBlogPosts(),
+    getLegalDocuments(),
+  ]);
 
   return [
     {

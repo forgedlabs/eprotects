@@ -42,8 +42,21 @@ Components contain no copy — edit content in `lib/`:
 - `lib/blog.ts` — blog posts
 - `lib/metadata.ts` — site-wide SEO defaults and the `createMetadata()` helper
 
-Keeping content in these files is intended to make a later move to WordPress-fetched
-content a data-layer swap rather than a component rewrite.
+### WordPress (headless CMS)
+
+When the `WORDPRESS_URL` environment variable is set (e.g. `https://cms.eprotects.com`),
+`lib/cms.ts` reads the editable content from WordPress instead: blog posts, services,
+FAQs, legal pages (children of the "Legal" page) and the "Site settings" entry. Edits
+show on the site within 5 minutes. If the variable is unset, WordPress is unreachable,
+or a field is empty, the content in `lib/` above is used.
+
+WordPress setup (ACF 6.1+ and the WordPress Importer plugin):
+
+1. ACF → Tools → Import: `wordpress/acf-import.json` (post types and fields)
+2. Tools → Import → WordPress: `wordpress/content-import.xml` (initial content)
+
+Menu links, button links, footer service groupings and the quote-form service list
+stay in `lib/config.ts`.
 
 ## Styling
 
