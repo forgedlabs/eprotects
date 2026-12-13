@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
-import { getLegalDocumentBySlug, legalDocuments, type LegalBlock } from "@/lib/legal";
+import { getFooterContent, getLegalDocument, getLegalDocuments } from "@/lib/cms";
+import type { LegalBlock } from "@/lib/legal";
 import { createMetadata } from "@/lib/metadata";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
@@ -7,8 +8,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-export function generateStaticParams(): { slug: string }[] {
-  return legalDocuments.map((doc) => ({ slug: doc.slug }));
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return (await getLegalDocuments()).map((doc) => ({ slug: doc.slug }));
 }
 
 export async function generateMetadata({
@@ -17,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const doc = getLegalDocumentBySlug(slug);
+  const doc = await getLegalDocument(slug);
   if (!doc) return {};
 
   return createMetadata({
@@ -77,7 +78,7 @@ export default async function LegalPage({
   params: Promise<{ slug: string }>;
 }): Promise<ReactNode> {
   const { slug } = await params;
-  const doc = getLegalDocumentBySlug(slug);
+  const doc = await getLegalDocument(slug);
   if (!doc) notFound();
 
   return (
@@ -99,12 +100,12 @@ export default async function LegalPage({
 
         {/* Document text is Dutch; mark it so screen readers and translators handle it correctly */}
         <div lang="nl" className="mt-10 text-base leading-relaxed">
-          <p className="mb-6 text-lg font-semibold text-foreground">{doc.title}</p>
+          {doc.title && <p className="mb-6 text-lg font-semibold text-foreground">{doc.title}</p>}
           {doc.blocks.map(renderBlock)}
         </div>
       </article>
 
-      <Footer />
+      <Footer content={await getFooterContent()} />
     </main>
   );
 }

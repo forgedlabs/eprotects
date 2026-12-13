@@ -15,7 +15,7 @@ const fadeInUp = {
 
 const PARALLAX_INTENSITY = 20;
 
-export function Hero(): ReactNode {
+export function Hero({ hero = heroConfig }: { hero?: typeof heroConfig }): ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -82,16 +82,16 @@ export function Hero(): ReactNode {
               variants={fadeInUp}
               transition={{ duration: 0.8, ease }}
             >
-              {heroConfig.headline.line1}
+              {hero.headline.line1}
             </motion.span>
             <motion.span
               className="block"
               variants={fadeInUp}
               transition={{ duration: 0.8, ease }}
             >
-              {heroConfig.headline.line2Prefix}{" "}
+              {hero.headline.line2Prefix}{" "}
               <span className="italic text-accent">
-                {heroConfig.headline.accent}
+                {hero.headline.accent}
               </span>
             </motion.span>
           </h1>
@@ -101,11 +101,11 @@ export function Hero(): ReactNode {
             variants={fadeInUp}
             transition={{ duration: 0.8, ease }}
           >
-            {heroConfig.subheadline}
+            {hero.subheadline}
           </motion.p>
 
           <motion.a
-            href={heroConfig.cta.href}
+            href={hero.cta.href}
             className="group relative cursor-pointer inline-flex items-center max-[850px]:w-full"
             variants={fadeInUp}
             transition={{ duration: 0.8, ease }}
@@ -114,7 +114,7 @@ export function Hero(): ReactNode {
           >
             <span className="absolute right-0 inset-y-0 w-[calc(100%-2rem)] max-[850px]:w-full rounded-xl bg-accent" />
             <span className="relative z-10 px-6 py-3 rounded-xl bg-white text-neutral-900 font-medium max-[850px]:flex-1">
-              {heroConfig.cta.text}
+              {hero.cta.text}
             </span>
             <span className="relative -left-px z-10 w-11 h-11 rounded-xl flex items-center justify-center text-black">
               <ArrowDownRight className="w-5 h-5 transition-transform duration-300 group-hover:-rotate-45" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { services, type Service } from "@/lib/services";
+import { services as defaultServices, type Service } from "@/lib/services";
 import { motion, type Transition } from "motion/react";
 import Link from "next/link";
 import {
@@ -111,7 +111,7 @@ function ServiceCard({ service, delay }: { service: Service; delay: number }): R
   );
 }
 
-export function ServicesGrid(): ReactNode {
+export function ServicesGrid({ services = defaultServices }: { services?: Service[] }): ReactNode {
   return (
     <section id="services" className="w-full scroll-mt-24 bg-background px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">

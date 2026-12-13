@@ -5,6 +5,8 @@ import { ChevronDown } from "lucide-react";
 import { faqConfig } from "@/lib/config";
 import { useState, type ReactNode } from "react";
 
+type FaqItem = { question: string; answer: string };
+
 const ease = [0.23, 1, 0.32, 1] as const;
 
 function FAQItem({
@@ -13,7 +15,7 @@ function FAQItem({
   isOpen,
   onToggle,
 }: {
-  faq: (typeof faqConfig.items)[0];
+  faq: FaqItem;
   index: number;
   isOpen: boolean;
   onToggle: () => void;
@@ -67,7 +69,15 @@ function FAQItem({
   );
 }
 
-export function FAQ(): ReactNode {
+export function FAQ({
+  title = faqConfig.title,
+  description = faqConfig.description,
+  items = faqConfig.items,
+}: {
+  title?: string;
+  description?: string;
+  items?: FaqItem[];
+}): ReactNode {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const handleToggle = (index: number) => {
@@ -88,10 +98,10 @@ export function FAQ(): ReactNode {
             Frequently Asked Questions
           </span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {faqConfig.title}
+            {title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-            {faqConfig.description}
+            {description}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -107,7 +117,7 @@ export function FAQ(): ReactNode {
         </motion.div>
 
         <div className="flex flex-col gap-3" role="list">
-          {faqConfig.items.map((faq, index) => (
+          {items.map((faq, index) => (
             <FAQItem
               key={index}
               faq={faq}

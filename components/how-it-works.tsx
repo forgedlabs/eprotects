@@ -9,16 +9,13 @@ import type { LucideIcon } from "lucide-react";
 
 const icons: LucideIcon[] = [ClipboardList, FileCheck2, ShieldCheck];
 
-const steps = howItWorksConfig.steps.map((step, index) => ({
-  ...step,
-  icon: icons[index]!,
-}));
+type Step = (typeof howItWorksConfig.steps)[0] & { icon: LucideIcon };
 
 function StepItem({
   step,
   isLast,
 }: {
-  step: (typeof steps)[0];
+  step: Step;
   isLast: boolean;
 }): ReactNode {
   const Icon = step.icon;
@@ -41,7 +38,15 @@ function StepItem({
   );
 }
 
-export function HowItWorks(): ReactNode {
+export function HowItWorks({
+  content = howItWorksConfig,
+}: {
+  content?: typeof howItWorksConfig;
+}): ReactNode {
+  const steps: Step[] = content.steps.map((step, index) => ({
+    ...step,
+    icon: icons[index % icons.length]!,
+  }));
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -60,18 +65,18 @@ export function HowItWorks(): ReactNode {
       <div className="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-48 lg:h-fit lg:self-start">
           <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {howItWorksConfig.title}
+            {content.title}
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/60">
-            {howItWorksConfig.description}
+            {content.description}
           </p>
           <motion.a
-            href={howItWorksConfig.cta.href}
+            href={content.cta.href}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="mt-8 inline-flex items-center rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
           >
-            {howItWorksConfig.cta.text}
+            {content.cta.text}
           </motion.a>
         </div>
 

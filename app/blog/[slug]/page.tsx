@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { BlogPostBanner } from "@/components/blog-post-banner";
-import { getBlogPostBySlug, blogPosts, type BlogInline } from "@/lib/blog";
+import type { BlogInline } from "@/lib/blog";
+import { getBlogPost, getBlogPosts, getFooterContent } from "@/lib/cms";
 import { siteConfig } from "@/lib/config";
 import { createMetadata } from "@/lib/metadata";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -9,8 +10,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-export function generateStaticParams(): { slug: string }[] {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return (await getBlogPosts()).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogPost(slug);
   if (!post) return {};
 
   return createMetadata({
@@ -56,7 +57,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }): Promise<ReactNode> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogPost(slug);
   if (!post) notFound();
 
   return (
@@ -109,7 +110,7 @@ export default async function BlogPostPage({
         </a>
       </article>
 
-      <Footer />
+      <Footer content={await getFooterContent()} />
     </main>
   );
 }

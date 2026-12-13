@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { BlogGrid } from "@/components/blog-grid";
+import { getBlogPosts, getFaqItems, getFooterContent, getServices, getSiteContent } from "@/lib/cms";
 import { siteConfig } from "@/lib/config";
 import { createMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -16,16 +17,24 @@ export const metadata: Metadata = createMetadata({
   path: "/",
 });
 
-export default function HomePage(): ReactNode {
+export default async function HomePage(): Promise<ReactNode> {
+  const [site, services, posts, faqItems, footer] = await Promise.all([
+    getSiteContent(),
+    getServices(),
+    getBlogPosts(),
+    getFaqItems(),
+    getFooterContent(),
+  ]);
+
   return (
     <main id="main-content" className="flex-1">
-      <Hero />
+      <Hero hero={site.hero} />
       <BlurInHeadline />
-      <ServicesGrid />
-      <HowItWorks />
-      <BlogGrid />
-      <FAQ />
-      <Footer />
+      <ServicesGrid services={services} />
+      <HowItWorks content={site.howItWorks} />
+      <BlogGrid posts={posts} />
+      <FAQ title={site.faq.title} description={site.faq.description} items={faqItems} />
+      <Footer content={footer} />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import { Footer } from "@/components/footer";
 import { ServiceHero } from "@/components/service-hero";
-import { getServiceBySlug, services } from "@/lib/services";
+import { getFooterContent, getService, getServices } from "@/lib/cms";
 import { siteConfig } from "@/lib/config";
 import { createMetadata } from "@/lib/metadata";
 import { ArrowRight } from "lucide-react";
@@ -9,8 +9,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-export function generateStaticParams(): { slug: string }[] {
-  return services.map((service) => ({ slug: service.slug }));
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return (await getServices()).map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = await getService(slug);
   if (!service) return {};
 
   // seoTitle already includes the brand, so bypass the root "%s | eProtects" template.
@@ -39,11 +39,12 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }): Promise<ReactNode> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = await getService(slug);
   if (!service) notFound();
 
+  const all = await getServices();
   const related = service.relatedSlugs
-    .map((slug) => getServiceBySlug(slug))
+    .map((s) => all.find((x) => x.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
@@ -51,11 +52,13 @@ export default async function ServicePage({
       <ServiceHero service={service} />
 
       <article className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-        {service.sections.map((section) => (
-          <section key={section.heading} className="mb-12 last:mb-0">
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {section.heading}
-            </h2>
+        {service.sections.map((section, sectionIndex) => (
+          <section key={sectionIndex} className="mb-12 last:mb-0">
+            {section.heading && (
+              <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {section.heading}
+              </h2>
+            )}
             {section.body.split("\n\n").map((paragraph, i) => (
               <p
                 key={i}
@@ -110,7 +113,7 @@ export default async function ServicePage({
         </section>
       )}
 
-      <Footer />
+      <Footer content={await getFooterContent()} />
     </main>
   );
 }

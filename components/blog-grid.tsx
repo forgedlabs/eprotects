@@ -1,6 +1,6 @@
 "use client";
 
-import { blogPosts, type BlogPost } from "@/lib/blog";
+import { blogPosts as defaultPosts, type BlogPost } from "@/lib/blog";
 import { motion, type Transition } from "motion/react";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
@@ -95,7 +95,7 @@ function BlogCard({ post, delay }: { post: BlogPost; delay: number }): ReactNode
   );
 }
 
-export function BlogGrid(): ReactNode {
+export function BlogGrid({ posts = defaultPosts }: { posts?: BlogPost[] }): ReactNode {
   return (
     <section id="blog" className="w-full scroll-mt-24 bg-background px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
@@ -114,7 +114,7 @@ export function BlogGrid(): ReactNode {
 
         {/* Flex rather than grid so a short last row (or a single post) stays centred */}
         <div className="flex flex-wrap justify-center gap-5">
-          {blogPosts.map((post, index) => (
+          {posts.map((post, index) => (
             <BlogCard key={post.slug} post={post} delay={index * 0.08} />
           ))}
         </div>
